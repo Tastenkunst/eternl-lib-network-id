@@ -10,3 +10,24 @@ Apex networks AFPM, AFPT, AFVM and AFVT. These network parameters and the
 genesis hashes retain the values distributed with @eternl/network-id 0.70.1.
 Genesis hashes identify the original network configurations. The parameter
 subsets distributed here are not the complete files used to compute them.
+
+Configuration references
+------------------------
+
+Cardano Mainnet, Preprod and Preview
+https://book.world.dev.cardano.org/environments.html
+
+Musashi, December 2026 reset
+https://book.play.dev.cardano.org/adv-musashi.html
+
+Dijkstranet, including the public bootstrap peer
+https://github.com/cardano-community/guild-operators/tree/454421133f17a2c16463c7798558b3f0cacd37cb/files/configs/cnode/dijkstra
+
+Apex Fusion Prime and Vector
+AFPM  https://github.com/Apex-Fusion/prime-mainnet-docker/tree/3e1cf01f5bf8452772e3249ad99181b2c153c730/mainnet/node-10.1.4/config/node
+AFPT  https://github.com/Apex-Fusion/prime-docker/tree/d915b298b4225d5e8b85869e25fdb8ffe3fcfd9e/testnet/node-10.1.4/config/node
+AFVM  https://github.com/Apex-Fusion/vector-mainnet-docker/tree/9bf7c730409141ce53f0f849ac727be6b3f51ae8/mainnet/node-10.5.3/config/node
+AFVT  https://github.com/Apex-Fusion/vector-docker/tree/de7a1061fa7a914cd39577228327a0a81d5abd17/public-testnet/node-10.4.1/config/node
+
+Guild and Sancho retain the historical parameters from @eternl/network-id
+0.70.1. Neither profile supplies a fixed genesis identity in this library.

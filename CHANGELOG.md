@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Move the library to a standalone repository under Apache-2.0. Pin `@eternl/tools` and include the changelog and notices in the package.
+- Move the library to a standalone repository under Apache-2.0. Pin `@eternl/tools` and include the changelog and network configuration references in the package.
 - Correct epoch boundaries and millisecond conversion across Byron, Shelley and sub-second development chains. Add the address metadata entry and retain existing import paths.
 
 ## 0.70.1
