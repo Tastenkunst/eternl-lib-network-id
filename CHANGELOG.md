@@ -1,5 +1,16 @@
 # @eternl/network-id
 
+## 0.73.0
+
+### Minor Changes
+
+- Update the internal library dependencies for the 0.73.0 release.
+
+### Patch Changes
+
+- Updated dependencies
+  - @eternl/tools@0.73.0
+
 ## 0.72.0
 
 ### Minor Changes
