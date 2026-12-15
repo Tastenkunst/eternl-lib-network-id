@@ -1,0 +1,37 @@
+{
+  "maxLovelaceSupply": 45000000000000000,
+  "securityParam": 36,
+  "slotsPerKESPeriod": 129600,
+  "updateQuorum": 1,
+  "activeSlotsCoeff": 5.0e-2,
+  "protocolParams": {
+    "minUTxOValue": 1000000,
+    "eMax": 18,
+    "extraEntropy": {
+      "tag": "NeutralNonce"
+    },
+    "minFeeB": 1000,
+    "tau": 0.1,
+    "maxBlockBodySize": 65536,
+    "minPoolCost": 340000000,
+    "minFeeA": 1,
+    "maxTxSize": 16384,
+    "nOpt": 10,
+    "maxBlockHeaderSize": 1100,
+    "keyDeposit": 2000000,
+    "protocolVersion": {
+      "minor": 0,
+      "major": 2
+    },
+    "poolDeposit": 500000000,
+    "a0": 0.3,
+    "rho": 3.0e-4,
+    "decentralisationParam": 0.8
+  },
+  "networkMagic": 141,
+  "maxKESEvolutions": 62,
+  "networkId": "Testnet",
+  "slotLength": 1,
+  "systemStart": "2021-12-09T22:55:22Z",
+  "epochLength": 3600
+}

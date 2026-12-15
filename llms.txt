@@ -1,0 +1,31 @@
+# @eternl/network-id
+
+> Cardano network identities, address metadata, genesis parameters and slot timelines. Visibility: public. License: Apache-2.0.
+
+## Docs
+
+- [`README.md`](./README.md)
+- [`CHANGELOG.md`](./CHANGELOG.md)
+- [`package.json`](./package.json)
+
+## Entry Points
+
+- [`@eternl/network-id`](./dist/index.d.mts)
+- [`@eternl/network-id/address`](./dist/address.d.mts)
+- [`@eternl/network-id/chain`](./dist/chain.d.mts)
+- [`@eternl/network-id/network/devnet/profile`](./dist/network/devnet/profile.d.mts)
+- [`@eternl/network-id/network/dijkstra/profile`](./dist/network/dijkstra/profile.d.mts)
+- [`@eternl/network-id/network/GenesisStore`](./dist/network/GenesisStore.d.mts)
+- [`@eternl/network-id/network/identity`](./dist/network/identity.d.mts)
+- [`@eternl/network-id/network/IGenesisStore`](./dist/network/IGenesisStore.d.mts)
+- [`@eternl/network-id/network/musashi/profile`](./dist/network/musashi/profile.d.mts)
+- [`@eternl/network-id/timeline`](./dist/timeline.d.mts)
+- [`@eternl/network-id/types/DateId`](./dist/types/DateId.d.mts)
+- [`@eternl/network-id/types/IChainTip`](./dist/types/IChainTip.d.mts)
+- [`@eternl/network-id/types/IEpochParams`](./dist/types/IEpochParams.d.mts)
+- [`@eternl/network-id/types/NetworkId`](./dist/types/NetworkId.d.mts)
+
+## Optional
+
+- [`LICENSE`](./LICENSE)
+- [`dist/`](./dist/)

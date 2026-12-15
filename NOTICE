@@ -1,0 +1,12 @@
+@eternl/network-id
+Copyright 2026 Tastenkunst GmbH (Germany).
+
+Network data
+------------
+
+The library includes selected Byron and Shelley configuration values for
+Cardano Mainnet, Preprod, Preview, Guild, Sancho, Dijkstra, Musashi and the
+Apex networks AFPM, AFPT, AFVM and AFVT. These network parameters and the
+genesis hashes retain the values distributed with @eternl/network-id 0.70.1.
+Genesis hashes identify the original network configurations. The parameter
+subsets distributed here are not the complete files used to compute them.

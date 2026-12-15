@@ -1,0 +1,31 @@
+{
+  "startTime": 1639090522,
+  "blockVersionData": {
+    "scriptVersion": 0,
+    "slotDuration": "100",
+    "maxBlockSize": "641000",
+    "maxHeaderSize": "200000",
+    "maxTxSize": "4096",
+    "maxProposalSize": "700",
+    "mpcThd": "200000",
+    "heavyDelThd": "300000",
+    "updateVoteThd": "100000",
+    "updateProposalThd": "100000",
+    "updateImplicit": "10000",
+    "softforkRule": {
+      "initThd": "900000",
+      "minThd": "600000",
+      "thdDecrement": "100000"
+    },
+    "txFeePolicy": {
+      "summand": "0",
+      "multiplier": "439460"
+    },
+    "unlockStakeEpoch": "184467"
+  },
+  "protocolConsts": {
+    "k": 36,
+    "protocolMagic": 141
+  },
+  "avvmDistr": {}
+}

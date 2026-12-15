@@ -1,0 +1,13 @@
+{
+  "activeSlotsCoeff": 0.05,
+  "epochLength": 86400,
+  "maxKESEvolutions": 62,
+  "maxLovelaceSupply": 45000000000000000,
+  "networkId": "Testnet",
+  "networkMagic": 6,
+  "securityParam": 432,
+  "slotLength": 1,
+  "slotsPerKESPeriod": 129600,
+  "systemStart": "2026-10-18T00:00:00Z",
+  "updateQuorum": 3
+}
