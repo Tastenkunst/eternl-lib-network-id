@@ -19,71 +19,99 @@
     ".": {
       "types": "./dist/index.d.mts",
       "import": "./dist/index.mjs",
+      "bun": "./dist/index.mjs",
+      "module-sync": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     },
     "./chain": {
       "types": "./dist/chain.d.mts",
       "import": "./dist/chain.mjs",
+      "bun": "./dist/chain.mjs",
+      "module-sync": "./dist/chain.mjs",
       "require": "./dist/chain.cjs"
     },
     "./address": {
       "types": "./dist/address.d.mts",
       "import": "./dist/address.mjs",
+      "bun": "./dist/address.mjs",
+      "module-sync": "./dist/address.mjs",
       "require": "./dist/address.cjs"
     },
     "./network/GenesisStore": {
       "types": "./dist/network/GenesisStore.d.mts",
       "import": "./dist/network/GenesisStore.mjs",
+      "bun": "./dist/network/GenesisStore.mjs",
+      "module-sync": "./dist/network/GenesisStore.mjs",
       "require": "./dist/network/GenesisStore.cjs"
     },
     "./network/IGenesisStore": {
       "types": "./dist/network/IGenesisStore.d.mts",
       "import": "./dist/network/IGenesisStore.mjs",
+      "bun": "./dist/network/IGenesisStore.mjs",
+      "module-sync": "./dist/network/IGenesisStore.mjs",
       "require": "./dist/network/IGenesisStore.cjs"
     },
     "./network/devnet/profile": {
       "types": "./dist/network/devnet/profile.d.mts",
       "import": "./dist/network/devnet/profile.mjs",
+      "bun": "./dist/network/devnet/profile.mjs",
+      "module-sync": "./dist/network/devnet/profile.mjs",
       "require": "./dist/network/devnet/profile.cjs"
     },
     "./network/dijkstra/profile": {
       "types": "./dist/network/dijkstra/profile.d.mts",
       "import": "./dist/network/dijkstra/profile.mjs",
+      "bun": "./dist/network/dijkstra/profile.mjs",
+      "module-sync": "./dist/network/dijkstra/profile.mjs",
       "require": "./dist/network/dijkstra/profile.cjs"
     },
     "./network/identity": {
       "types": "./dist/network/identity.d.mts",
       "import": "./dist/network/identity.mjs",
+      "bun": "./dist/network/identity.mjs",
+      "module-sync": "./dist/network/identity.mjs",
       "require": "./dist/network/identity.cjs"
     },
     "./network/musashi/profile": {
       "types": "./dist/network/musashi/profile.d.mts",
       "import": "./dist/network/musashi/profile.mjs",
+      "bun": "./dist/network/musashi/profile.mjs",
+      "module-sync": "./dist/network/musashi/profile.mjs",
       "require": "./dist/network/musashi/profile.cjs"
     },
     "./types/DateId": {
       "types": "./dist/types/DateId.d.mts",
       "import": "./dist/types/DateId.mjs",
+      "bun": "./dist/types/DateId.mjs",
+      "module-sync": "./dist/types/DateId.mjs",
       "require": "./dist/types/DateId.cjs"
     },
     "./types/IChainTip": {
       "types": "./dist/types/IChainTip.d.mts",
       "import": "./dist/types/IChainTip.mjs",
+      "bun": "./dist/types/IChainTip.mjs",
+      "module-sync": "./dist/types/IChainTip.mjs",
       "require": "./dist/types/IChainTip.cjs"
     },
     "./types/IEpochParams": {
       "types": "./dist/types/IEpochParams.d.mts",
       "import": "./dist/types/IEpochParams.mjs",
+      "bun": "./dist/types/IEpochParams.mjs",
+      "module-sync": "./dist/types/IEpochParams.mjs",
       "require": "./dist/types/IEpochParams.cjs"
     },
     "./types/NetworkId": {
       "types": "./dist/types/NetworkId.d.mts",
       "import": "./dist/types/NetworkId.mjs",
+      "bun": "./dist/types/NetworkId.mjs",
+      "module-sync": "./dist/types/NetworkId.mjs",
       "require": "./dist/types/NetworkId.cjs"
     },
     "./timeline": {
       "types": "./dist/timeline.d.mts",
       "import": "./dist/timeline.mjs",
+      "bun": "./dist/timeline.mjs",
+      "module-sync": "./dist/timeline.mjs",
       "require": "./dist/timeline.cjs"
     }
   },

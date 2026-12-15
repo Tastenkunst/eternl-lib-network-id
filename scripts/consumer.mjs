@@ -32,3 +32,33 @@ for (const load of [require, name => import(name)]) {
 
   assert.equal(timeline.slotAtOrAfter(501), 2)
 }
+
+const esm                     = await import('@eternl/network-id')
+const cjs                     = require('@eternl/network-id')
+const genesis                 = structuredClone(esm.GenesisStore.dijkstra)
+
+genesis.byron.startTime       = 1796803200
+genesis.byron.protocolConsts  = { k: 5, protocolMagic: 424242 }
+Object.assign(genesis.shelley, { systemStart: '2026-12-09T08:00:00Z', networkMagic: 424242,
+  securityParam: 5, epochLength: 600, slotLength: 0.5, activeSlotsCoeff: 0.2 })
+
+const input                   = { genesis, identity: { name: 'devnet', magic: 424242,
+  byronGenesis: '11'.repeat(32), shelleyGenesis: '22'.repeat(32), dijkstraGenesis: '33'.repeat(32), decoderProfile: 'dijkstra' } }
+const profile                 = esm.configureDevnet(input)
+
+if (process.features.require_module || process.versions.bun) {
+
+  assert.equal(cjs.requireDevnetProfile(), profile)
+  assert.equal(cjs.configureDevnet(input), profile)
+  assert.equal(cjs.networkIdList, esm.networkIdList)
+  assert.throws(() => cjs.configureDevnet({ ...input, identity: { ...input.identity, byronGenesis: '44'.repeat(32) } }), /another chain/)
+}
+
+else {
+
+  assert.equal(cjs.getDevnetProfile(), undefined)
+  cjs.configureDevnet(input)
+}
+
+assert.equal(require('@eternl/network-id/address').getNetworkMagic('devnet'), 424242)
+assert.equal(require('@eternl/network-id/chain').getEpochFromSlot('devnet', 600), 1)

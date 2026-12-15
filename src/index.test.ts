@@ -14,6 +14,7 @@ import {
   getNetworkId,
   getNetworkMagic,
   getShelley,
+  getSlotFromDateId,
   getTimestampFromSlot,
   isCustomNetwork,
   isDevelopmentNetwork,
@@ -108,8 +109,25 @@ describe('network-id', () => {
     expect(getNetworkCurrencyCode(NETWORK_ID.MAINNET)).toBe(networkCurrencyCode[NETWORK_ID.MAINNET])
     expect(getNetworkCurrencySymbol(NETWORK_ID.PREPROD)).toBe(networkCurrencySymbol[NETWORK_ID.PREPROD])
 
-    expect(getNetworkCurrencyCode('unknown' as any)).toBe('-')
-    expect(getNetworkCurrencySymbol('unknown' as any)).toBe('?')
+    // @ts-expect-error Unknown ids from untyped callers use the fallback.
+    expect(getNetworkCurrencyCode('unknown')).toBe('-')
+    // @ts-expect-error Unknown ids from untyped callers use the fallback.
+    expect(getNetworkCurrencySymbol('unknown')).toBe('?')
+  })
+
+  it('computes inclusive Sydney month and year boundaries independently', () => {
+
+    for (const [month, start, end] of [
+      [0, '2025-12-31T13:00:00Z', '2026-12-31T12:59:59Z'],
+      [4, '2026-03-31T13:00:00Z', '2026-04-30T13:59:59Z'],
+      [10, '2026-09-30T14:00:00Z', '2026-10-31T12:59:59Z'],
+    ] as const) {
+
+      const date              = { year: 2026, month, day: 0, timezone: 'Australia/Sydney' }
+
+      expect(getTimestampFromSlot('mainnet', getSlotFromDateId('mainnet', date))).toBe(Date.parse(start))
+      expect(getTimestampFromSlot('mainnet', getSlotFromDateId('mainnet', date, true))).toBe(Date.parse(end))
+    }
   })
 
   it('maps the reported mainnet transaction slot to its UTC timestamp', () => {

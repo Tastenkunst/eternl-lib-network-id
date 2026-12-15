@@ -66,10 +66,10 @@ export const getSlotFromDateId = (
 
   const { year, month, day }  = dateId
   const firstMonth            = month === 0 ? 0 : month - 1
-  const start                 = new Date(year, firstMonth, day || 1)
-  const next                  = month === 0 ? new Date(year + 1, 0, 1)
-    : day === 0 ? new Date(year, month, 1) : new Date(year, firstMonth, day + 1)
-  const boundary              = changeTimezone(calcEnd ? next : start, dateId.timezone)
+  const start                 = Date.UTC(year, firstMonth, day || 1)
+  const next                  = month === 0 ? Date.UTC(year + 1, 0, 1)
+    : day === 0 ? Date.UTC(year, month, 1) : Date.UTC(year, firstMonth, day + 1)
+  const boundary              = changeTimezone(new Date(calcEnd ? next : start), dateId.timezone, 'utc')
 
   return getCalculatedSlotFromBlockTime(networkId, boundary.getTime() - (calcEnd ? 1 : 0))
 }

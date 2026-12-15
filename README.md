@@ -81,9 +81,11 @@ its public bootstrap peer for compatibility. The library makes no network
 requests. Applications choose their own peers, service endpoints and features.
 
 `configureDevnet` validates an isolated Dijkstra profile and registers it once
-per module instance. Use the same module format and installed copy for
-registration and subsequent lookups. A separate CommonJS or ESM instance
-has its own state.
+per module instance. Node with synchronous ESM support and Bun resolve
+both import and require to the same module in a single installed copy.
+Other runtimes can use the CommonJS fallback. When consuming that fallback,
+keep registration and lookup in the same format or initialize both explicitly.
+Separate package copies and workers have independent registries.
 
 ## Development
 

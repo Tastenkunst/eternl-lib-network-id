@@ -89,7 +89,10 @@ try {
 
   await copyFile(new URL('./consumer.mjs', import.meta.url), join(scratch, 'consumer.mjs'))
 
-  execFileSync(process.execPath, [ 'consumer.mjs', ...entries ], { cwd: scratch, stdio: 'inherit' })
+  for (const flags of [ [], ['--no-experimental-require-module'] ]) {
+
+    execFileSync(process.execPath, [ ...flags, 'consumer.mjs', ...entries ], { cwd: scratch, stdio: 'inherit' })
+  }
 
   const consumer              = [
     ...entries.map((name, index) => `import type * as Entry${index} from '${name}'`),
