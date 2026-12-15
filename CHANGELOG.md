@@ -1,9 +1,12 @@
 # @eternl/network-id
 
-## Unreleased
+## 0.70.2
 
-- Move the library to a standalone repository under Apache-2.0. Pin `@eternl/tools` and include the changelog and network configuration references in the package.
-- Correct epoch boundaries and millisecond conversion across Byron, Shelley and sub-second development chains. Add the address metadata entry and retain existing import paths.
+### Patch Changes
+
+- Return zero-based first slots and inclusive final slots across Byron and Shelley epoch boundaries. Preserve millisecond precision for sub-second slots.
+- Add `@eternl/network-id/address` for address tags, payment and stake prefixes, and protocol magic. Keep all existing import paths.
+- Move `@eternl/network-id` to its own Apache-2.0 repository. Pin the public `@eternl/tools` dependency and include the package changelog and network configuration references in the archive.
 
 ## 0.70.1
 
