@@ -1,5 +1,13 @@
 # @eternl/network-id
 
+## 0.71.1
+
+### Patch Changes
+
+- Resolve calendar boundaries independently of the host time zone. Share devnet registration between import and require on Node with synchronous ESM support and on Bun.
+- Updated dependencies
+  - @eternl/tools@0.71.1
+
 ## 0.71.0
 
 ### Minor Changes

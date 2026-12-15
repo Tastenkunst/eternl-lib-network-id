@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@eternl/tools':
-        specifier: 0.71.0
-        version: 0.71.0(@noble/hashes@2.4.0)(@scure/base@2.4.0)
+        specifier: 0.71.1
+        version: 0.71.1(@noble/hashes@2.4.0)(@scure/base@2.4.0)
     devDependencies:
       '@changesets/cli':
         specifier: 3.1.0
@@ -103,8 +103,8 @@ packages:
     resolution: {integrity: sha512-3rbqFhQ5iFi3hvFJ+qLwlMD/E6uWY+hKpCP5zpYstuGUSVxDxMIG6tWQRzb7b9dNGMMY+NlQuHXFDxsNLrbnvg==, tarball: https://registry.npmjs.org/@eternl/big/-/big-0.71.0.tgz}
     engines: {node: '>=22.18.0'}
 
-  '@eternl/tools@0.71.0':
-    resolution: {integrity: sha512-XxysULPJvXWZVjtc343O9uEYA9WElAbs1Qq+On0PJFxz+DRv/jjMuQJBWHlgmB8plaLTXYAAIeE6a8xSqtuMcQ==, tarball: https://registry.npmjs.org/@eternl/tools/-/tools-0.71.0.tgz}
+  '@eternl/tools@0.71.1':
+    resolution: {integrity: sha512-LTH2XGSmVmfgliaj+6Q0vpCEZAVmP8dZygcrpiZiY/ePqVb6lDpMwQ7Xw7MKP/kfjrvqztSNKhV2cV+0EzqtCQ==, tarball: https://registry.npmjs.org/@eternl/tools/-/tools-0.71.1.tgz}
     peerDependencies:
       '@noble/hashes': 2.4.0
       '@scure/base': 2.4.0
@@ -969,7 +969,7 @@ snapshots:
 
   '@eternl/big@0.71.0': {}
 
-  '@eternl/tools@0.71.0(@noble/hashes@2.4.0)(@scure/base@2.4.0)':
+  '@eternl/tools@0.71.1(@noble/hashes@2.4.0)(@scure/base@2.4.0)':
     dependencies:
       '@eternl/big': 0.71.0
       '@noble/hashes': 2.4.0
