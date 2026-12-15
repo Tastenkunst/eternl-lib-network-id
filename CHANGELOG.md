@@ -1,5 +1,16 @@
 # @eternl/network-id
 
+## 0.71.0
+
+### Minor Changes
+
+- Use @eternl/tools 0.71.0 for network configuration utilities.
+
+### Patch Changes
+
+- Updated dependencies
+  - @eternl/tools@0.71.0
+
 ## 0.70.2
 
 ### Patch Changes
