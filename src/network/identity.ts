@@ -2,6 +2,7 @@ import { type NetworkId }     from '../types/NetworkId'
 import { DIJKSTRA }           from './dijkstra/profile'
 import { getDevnetProfile }   from './devnet/profile'
 import { GenesisStore }       from './GenesisStore'
+import { activeTestnet }      from './testnet/registry'
 import { MUSASHI }            from './musashi/profile'
 
 export type NetworkIdentity = Readonly<{
@@ -19,7 +20,7 @@ export type NetworkIdentity = Readonly<{
 const native = (name: NetworkId, byronGenesis: string, shelleyGenesis: string): NetworkIdentity =>
   Object.freeze({ name, magic: GenesisStore[name].shelley.networkMagic, byronGenesis, shelleyGenesis })
 
-export const networkIdentities: Readonly<Partial<Record<NetworkId, NetworkIdentity | undefined>>> = Object.freeze({
+const defaults: Partial<Record<NetworkId, NetworkIdentity | undefined>> = {
 
   mainnet: native('mainnet',
     '5f20df933584822601f9e3f8c024eb5eb252fe8cefb24d1317dc3d432e940ebb',
@@ -45,4 +46,15 @@ export const networkIdentities: Readonly<Partial<Record<NetworkId, NetworkIdenti
   musashi:                    MUSASHI,
   dijkstra:                   DIJKSTRA,
   get devnet()                { return getDevnetProfile()?.identity },
-})
+}
+
+for (const id of Object.keys(defaults) as NetworkId[]) {
+
+  if (id === 'devnet')        { continue }
+
+  const initial               = defaults[id]
+
+  Object.defineProperty(defaults, id, { enumerable: true, get: () => activeTestnet(id)?.identity ?? initial })
+}
+
+export const networkIdentities = Object.freeze(defaults)

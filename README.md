@@ -104,3 +104,18 @@ pnpm test:package
 
 [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for network data provenance.
 Earlier npm releases retain the license included with each release.
+
+### Public testnet resets
+
+Use `testnetProfile(id, input)` to validate and reduce a version 1 profile.
+`testnetProfileHash` hashes the canonical UTF-8 bytes returned by
+`testnetProfileBytes` with SHA-256. Compare the digest with trusted discovery
+before calling `configureTestnet` in each new browser or worker context.
+The digest detects inconsistent content. The caller chooses the trusted source.
+
+The active identity is available through `networkIdentities` and the active
+clock through `GenesisStore` and the chain helpers. Static network exports
+remain build defaults. A second, different installation requires a fresh
+context. Production networks, isolated devnets, unknown schemas, unsupported
+decoders and mismatched network magic are rejected. The caller owns persistence
+and cache invalidation. Run `pnpm test` to exercise these boundaries.
