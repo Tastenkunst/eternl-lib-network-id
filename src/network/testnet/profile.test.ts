@@ -8,6 +8,7 @@ import {
   getTimestampFromSlot,
   isPublicTestnet,
   networkIdentities,
+  networkIdList,
   networkShelleyTransitionEpoch,
   testnetProfile,
   testnetProfileHash,
@@ -31,6 +32,24 @@ const profile                 = {
     shelley:                  { ...GenesisStore.musashi.shelley, systemStart: '2026-12-18T00:00:00Z' },
   },
 } as const
+
+it('recognizes fleet testnets independently of the visible network list', () => {
+
+  const visible               = networkIdList.slice()
+
+  try {
+
+    networkIdList.splice(networkIdList.indexOf('afvt'))
+    expect(isPublicTestnet('afvt')).toBe(true)
+    expect(isPublicTestnet('afpt')).toBe(true)
+    expect(isPublicTestnet('afpm')).toBe(false)
+    expect(isPublicTestnet('unknown' as any)).toBe(false)
+  }
+  finally {
+
+    networkIdList.splice(0, networkIdList.length, ...visible)
+  }
+})
 
 it('matches the bundled Musashi chain before installing the new profile', async () => {
 

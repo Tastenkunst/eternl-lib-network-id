@@ -1,7 +1,6 @@
 import {
   type NetworkId,
   isTestnetNetwork,
-  networkIdList,
 }                             from '../../types/NetworkId'
 import { GenesisStore }       from '../GenesisStore'
 import { type NetworkIdentity } from '../identity'
@@ -20,7 +19,7 @@ export type TestnetProfile = Readonly<{
 }>
 
 export const isPublicTestnet  = (id: NetworkId) =>
-  id !== 'devnet' && networkIdList.includes(id) && isTestnetNetwork(id)
+  id !== 'devnet' && isTestnetNetwork(id)
 
 // SHA-256 of the canonical v1 profile shipped with each pinned public testnet.
 // Networks without a compiled identity always require discovery on first use.
