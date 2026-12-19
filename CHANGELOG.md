@@ -1,5 +1,9 @@
 # @eternl/network-id
 
+## Unreleased
+
+- Add the opt-in QuantumDingo test network with its own genesis pins, clock and address metadata.
+
 ## 0.73.0
 
 ### Minor Changes
