@@ -1,3 +1,5 @@
+import { activeTestnet }      from '../network/testnet/registry'
+
 export const NETWORK_ID       = {
 
   MAINNET:                    'mainnet',
@@ -66,6 +68,16 @@ export const networkShelleyTransitionEpoch: Record<NetworkId, number> = {
   [NETWORK_ID.AFVM]:          4,
   [NETWORK_ID.AFPT]:          0,
   [NETWORK_ID.AFPM]:          2
+}
+
+for (const id of networkIdList) {
+
+  const initial               = networkShelleyTransitionEpoch[id]
+
+  Object.defineProperty(networkShelleyTransitionEpoch, id, {
+    enumerable:               true,
+    get:                      () => activeTestnet(id)?.profile.shelleyTransitionEpoch ?? initial,
+  })
 }
 
 export const networkAddressPrefix: Record<NetworkId, string> = {

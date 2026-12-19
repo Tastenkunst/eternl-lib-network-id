@@ -12,6 +12,7 @@ import dijkstraShelley        from './dijkstra/shelley.json'
 import { requireDevnetProfile } from './devnet/profile'
 import guildByron             from './guild/byron.json'
 import guildShelley           from './guild/shelley.json'
+import { activeTestnet }      from './testnet/registry'
 import { type IGenesisStore } from './IGenesisStore'
 import mainnetByron           from './mainnet/byron.json'
 import mainnetShelley         from './mainnet/shelley.json'
@@ -94,6 +95,13 @@ const publicGenesis: Record<Exclude<NetworkId, 'devnet'>, IGenesisStore> = {
 }
 
 // Unconfigured development chains must not appear in ordinary network catalogs.
+for (const id of Object.keys(publicGenesis) as Array<keyof typeof publicGenesis>) {
+
+  const initial               = publicGenesis[id]
+
+  Object.defineProperty(publicGenesis, id, { enumerable: true, get: () => activeTestnet(id)?.profile.genesis ?? initial })
+}
+
 export const GenesisStore = Object.defineProperty(publicGenesis, 'devnet', {
   get:                        () => requireDevnetProfile().genesis,
 }) as Record<NetworkId, IGenesisStore>

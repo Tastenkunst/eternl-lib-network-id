@@ -4,7 +4,7 @@ import {
   getCalculatedSlotFromBlockTime,
   getEpochFromSlot,
   getEpochStart,
-  getShelley,
+  getEpochLength,
 }                             from './epochs'
 import { type IChainTip }     from './types/IChainTip'
 import { type NetworkId }     from './types/NetworkId'
@@ -25,8 +25,6 @@ export const getCalculatedEpochSlot = (id: NetworkId): number => {
 
 export const updateChainTip   = (id: NetworkId, chainTip: IChainTip, data: IChainTip): IChainTip => {
 
-  const shelley               = getShelley(id)
-
   const calcTip               = getCalculatedChainTip(id)
 
   chainTip.blockNo            = data.blockNo
@@ -34,7 +32,7 @@ export const updateChainTip   = (id: NetworkId, chainTip: IChainTip, data: IChai
 
   chainTip.epochNo            = data.epochNo
   chainTip.epochSlot          = data.epochSlot
-  chainTip.epochSlots         = shelley.epochLength
+  chainTip.epochSlots         = getEpochLength(id, data.epochNo)
   chainTip.epochPercent       = parseFloat(((chainTip.epochSlot / chainTip.epochSlots) * 100).toFixed(2))
   chainTip.syncProgress       = Math.round((chainTip.slotNo / calcTip) * 10000) / 100
 
