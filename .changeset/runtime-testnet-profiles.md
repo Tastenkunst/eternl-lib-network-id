@@ -2,4 +2,4 @@
 "@eternl/network-id": minor
 ---
 
-Validate and install immutable public testnet profiles, including genesis hashes, slot timing and era boundaries. Keep production networks and isolated development chains pinned.
+Validate and install versioned public testnet genesis profiles before opening wallet state. Slot conversion, epoch progress across the Byron transition and history identity use the same immutable profile.
