@@ -22,6 +22,17 @@ export type TestnetProfile = Readonly<{
 export const isPublicTestnet  = (id: NetworkId) =>
   id !== 'devnet' && networkIdList.includes(id) && isTestnetNetwork(id)
 
+// SHA-256 of the canonical v1 profile shipped with each pinned public testnet.
+// Networks without a compiled identity always require discovery on first use.
+export const compiledTestnetHashes: Readonly<Partial<Record<NetworkId, string>>> = Object.freeze({
+  preprod:                    '1fc993c40479887b5fb4fd31f2fc4dad1e6183f5e4f36146ba9519a570289841',
+  preview:                    'e5104bc22188a75f4f2721a03a360f95058d66eea58de9ce163a6f6145d1e560',
+  musashi:                    '4a6862d6141b146990a81d280da67742aac45398836d31f77e2137eaefe03935',
+  dijkstra:                   'eff0dded726befc2d9cc298c31dfd4a0e1cee4d37f08dc753299c9b3e416313e',
+  afpt:                       'e58c52a1607c8d68ad9eb5b9e64304a38db82743a24b6fb71552d2c6c94590c2',
+  afvt:                       '33e4f7f441f1903a9ba9d238e7903b96cfc3ec6526b2c37365d1d3048f457e74',
+})
+
 const invalid                 = (): never => { throw new Error('Invalid or unsupported testnet genesis profile') }
 
 const positive                = (value: number, max = Number.MAX_SAFE_INTEGER) =>

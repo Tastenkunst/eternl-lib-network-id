@@ -45,6 +45,8 @@ const defaults: Partial<Record<NetworkId, NetworkIdentity | undefined>> = {
     'e0cee684c016ea3bb360b48878f48c2cc5961939bca0943be9e5162b186c039c'),
   musashi:                    MUSASHI,
   dijkstra:                   DIJKSTRA,
+  guild:                      undefined,
+  sancho:                     undefined,
   get devnet()                { return getDevnetProfile()?.identity },
 }
 

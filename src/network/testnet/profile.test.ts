@@ -1,6 +1,7 @@
 import { expect, it }         from 'vitest'
 
 import {
+  compiledTestnetHashes,
   configureTestnet,
   GenesisStore,
   getEpochFromSlot,
@@ -30,6 +31,23 @@ const profile                 = {
     shelley:                  { ...GenesisStore.musashi.shelley, systemStart: '2026-12-18T00:00:00Z' },
   },
 } as const
+
+it('matches the bundled Musashi chain before installing the new profile', async () => {
+
+  const identity              = networkIdentities.musashi!
+  const original              = testnetProfile('musashi', {
+    ...profile, initialEra: 7, genesis: GenesisStore.musashi,
+    genesisHashes: {
+      ...profile.genesisHashes,
+      byron:                  identity.byronGenesis,
+      shelley:                identity.shelleyGenesis,
+      conway:                 '4eed0a59ce416b2312635588806088fe088d79046b24da37b3e8bd6d9e63c1f1',
+      dijkstra:               identity.dijkstraGenesis,
+    },
+  })
+
+  expect(await testnetProfileHash(original)).toBe(compiledTestnetHashes.musashi)
+})
 
 it('limits configuration to known public testnets and supported protocols', () => {
 
