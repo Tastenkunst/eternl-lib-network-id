@@ -1,8 +1,15 @@
 # @eternl/network-id
 
-## Unreleased
+## 0.74.0
+
+### Minor Changes
 
 - Validate and install versioned public testnet genesis profiles before opening wallet state. Slot conversion, epoch progress across the Byron transition and history identity use the same immutable profile.
+
+### Patch Changes
+
+- Updated dependencies
+  - @eternl/tools@0.74.0
 
 ## 0.73.0
 
