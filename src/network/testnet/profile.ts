@@ -62,8 +62,10 @@ export const testnetProfile   = (id: NetworkId, input: unknown): TestnetProfile 
   const transition            = data.shelleyTransitionEpoch
 
   if (data.decoder !== (dijkstra ? 'dijkstra' : 'pre-dijkstra') || (!dijkstra && hashes.dijkstra !== undefined) ||
-    !Number.isSafeInteger(data.initialEra) || data.initialEra < 0 || data.initialEra > (dijkstra ? 8 : 7) ||
-    !Number.isSafeInteger(transition) || transition < 0 || transition > 10000 ||
+    !Number.isSafeInteger(data.initialEra) || data.initialEra < 0 || data.initialEra === 1 || data.initialEra > (dijkstra ? 8 : 7) ||
+    !Number.isSafeInteger(transition) || transition < 0 || transition > 10000 || (transition > 0) !== (data.initialEra === 0) ||
+    Number(sizes.slotDuration) > 3600000 ||
+    !Number.isSafeInteger(start * 1000 + transition * byron.protocolConsts?.k * 10 * Number(sizes.slotDuration)) ||
     shelley.networkId !== expected.networkId || shelley.networkMagic !== expected.networkMagic ||
     byron.protocolConsts?.protocolMagic !== expected.networkMagic ||
     !Number.isSafeInteger(start) || start <= 0 || typeof shelley.systemStart !== 'string' ||

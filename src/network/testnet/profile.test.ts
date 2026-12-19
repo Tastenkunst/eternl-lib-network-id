@@ -63,7 +63,7 @@ it('limits configuration to known public testnets and supported protocols', () =
   }
 
   for (const override of [{ version: 2 }, { network: 'preview' }, { decoder: 'pre-dijkstra' }, { initialEra: 9 },
-    { genesisHashes: { ...profile.genesisHashes, conway: null } }, { shelleyTransitionEpoch: -1 }]) {
+    { genesisHashes: { ...profile.genesisHashes, conway: null } }, { initialEra: 1 }, { shelleyTransitionEpoch: 5 }, { shelleyTransitionEpoch: -1 }]) {
 
     expect(() => testnetProfile('musashi', { ...profile, ...override })).toThrow()
   }
