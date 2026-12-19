@@ -3,6 +3,7 @@ import { expect, it }         from 'vitest'
 import {
   compiledTestnetHashes,
   configureTestnet,
+  createIChainTip,
   GenesisStore,
   getEpochFromSlot,
   getTimestampFromSlot,
@@ -12,6 +13,7 @@ import {
   networkShelleyTransitionEpoch,
   testnetProfile,
   testnetProfileHash,
+  updateChainTip,
 }                             from '../../index'
 
 const profile                 = {
@@ -66,6 +68,26 @@ it('matches the bundled Musashi chain before installing the new profile', async 
   })
 
   expect(await testnetProfileHash(original)).toBe(compiledTestnetHashes.musashi)
+})
+
+it('uses the Byron epoch size until the configured Shelley transition', () => {
+
+  const genesis               = GenesisStore.preview
+  const { byron, shelley, alonzo, conway } = profile.genesisHashes
+
+  configureTestnet('preview', {
+    version: 1, network: 'preview', decoder: 'pre-dijkstra', initialEra: 0, shelleyTransitionEpoch: 1,
+    genesis, genesisHashes: { byron, shelley, alonzo, conway },
+  })
+
+  const tip                   = createIChainTip('preview')
+  const size                  = genesis.byron.protocolConsts.k * 10
+
+  updateChainTip('preview', tip, { ...tip, epochNo: 0, epochSlot: size / 2 })
+  expect(tip.epochSlots).toBe(size)
+  expect(tip.epochPercent).toBe(50)
+  updateChainTip('preview', tip, { ...tip, epochNo: 1, epochSlot: 0 })
+  expect(tip.epochSlots).toBe(genesis.shelley.epochLength)
 })
 
 it('limits configuration to known public testnets and supported protocols', () => {
