@@ -37,8 +37,8 @@ describe('network-id', () => {
 
     const allNetworkIds      = Object.values(NETWORK_ID)
 
-    expect(allNetworkIds).toHaveLength(12)
-    expect(new Set(allNetworkIds.filter(id => id !== 'devnet'))).toEqual(new Set(networkIdList))
+    expect(allNetworkIds).toHaveLength(13)
+    expect(new Set(allNetworkIds.filter(id => id !== 'devnet' && id !== NETWORK_ID.QUANTUM_DINGO))).toEqual(new Set(networkIdList))
   })
 
   it('has metadata maps for every supported network', () => {

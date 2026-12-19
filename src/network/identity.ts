@@ -43,6 +43,14 @@ export const networkIdentities: Readonly<Partial<Record<NetworkId, NetworkIdenti
     'c0629408cdd5e92063e217cb0ec9c3d663203fd4a62fa4569b8d9adb80d82d9b',
     'e0cee684c016ea3bb360b48878f48c2cc5961939bca0943be9e5162b186c039c'),
   musashi:                    MUSASHI,
+  'quantum-dingo':            Object.freeze({
+    name:                     'quantum-dingo' as const,
+    magic:                    165,
+    byronGenesis:             '47c1fe107b7381b52500654c3755cd0143855ac2b0ad1d5e46eb89635a51af2a',
+    shelleyGenesis:           'd69415addecb53226d4d27cd0d205b069dfc0cefafe6206dc0fc6776fc157947',
+    dijkstraGenesis:          'cd9ee5313a1692e2839762048c2eada8e751ce577ef1d1fd964751a836a21ed4',
+    decoderProfile:           'dijkstra' as const,
+  }),
   dijkstra:                   DIJKSTRA,
   get devnet()                { return getDevnetProfile()?.identity },
 })
