@@ -110,6 +110,12 @@ The digest detects inconsistent content. The caller chooses the trusted source.
 Use `compiledTestnetHashes` as the initial baseline for networks with bundled
 identities. Update a baseline together with its bundled genesis parameters.
 
+QuantumDingo profiles require Dijkstra from era 8, testnet magic 165 and the
+32-byte first block hash in `firstBlock`. The digest covers this hash and all
+five genesis hashes. Use `getTestnetProfile(id)` to read the immutable installed
+profile. It returns `undefined` before configuration. Installing a profile keeps
+network visibility separate, so dedicated clients still call `enableQuantumDingo()`.
+
 The active identity is available through `networkIdentities` and the active
 clock through `GenesisStore` and the chain helpers. Static network exports
 remain build defaults. A second, different installation requires a fresh

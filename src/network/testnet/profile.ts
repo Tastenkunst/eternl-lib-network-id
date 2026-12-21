@@ -6,7 +6,10 @@ import { GenesisStore }       from '../GenesisStore'
 import { type NetworkIdentity } from '../identity'
 import { type IGenesisStore } from '../IGenesisStore'
 
-import { registerTestnet }    from './registry'
+import {
+  activeTestnet,
+  registerTestnet,
+}                             from './registry'
 
 export type TestnetProfile = Readonly<{
   version:                    1
@@ -14,6 +17,7 @@ export type TestnetProfile = Readonly<{
   decoder:                    'pre-dijkstra' | 'dijkstra'
   initialEra:                 number
   shelleyTransitionEpoch:      number
+  firstBlock?:                string
   genesisHashes:              Readonly<{ byron: string, shelley: string, alonzo: string, conway: string, dijkstra?: string }>
   genesis:                    IGenesisStore
 }>
@@ -27,6 +31,7 @@ export const compiledTestnetHashes: Readonly<Partial<Record<NetworkId, string>>>
   preprod:                    '1fc993c40479887b5fb4fd31f2fc4dad1e6183f5e4f36146ba9519a570289841',
   preview:                    'e5104bc22188a75f4f2721a03a360f95058d66eea58de9ce163a6f6145d1e560',
   musashi:                    '4a6862d6141b146990a81d280da67742aac45398836d31f77e2137eaefe03935',
+  'quantum-dingo':            '749c67e56687720afabf50469a9652f200a218b6360f9ea02bc70db5d8329b84',
   dijkstra:                   'eff0dded726befc2d9cc298c31dfd4a0e1cee4d37f08dc753299c9b3e416313e',
   afpt:                       'e58c52a1607c8d68ad9eb5b9e64304a38db82743a24b6fb71552d2c6c94590c2',
   afvt:                       '33e4f7f441f1903a9ba9d238e7903b96cfc3ec6526b2c37365d1d3048f457e74',
@@ -56,11 +61,13 @@ export const testnetProfile   = (id: NetworkId, input: unknown): TestnetProfile 
   if (!isPublicTestnet(id) || data?.version !== 1 || data.network !== id || !byron || !shelley || !sizes || !hashes) return invalid()
 
   const expected              = GenesisStore[id].shelley
-  const dijkstra              = id === 'musashi' || id === 'dijkstra'
+  const quantum               = id === 'quantum-dingo'
+  const dijkstra              = quantum || id === 'musashi' || id === 'dijkstra'
   const start                 = byron.startTime
   const transition            = data.shelleyTransitionEpoch
 
   if (data.decoder !== (dijkstra ? 'dijkstra' : 'pre-dijkstra') || (!dijkstra && hashes.dijkstra !== undefined) ||
+    (quantum ? data.initialEra !== 8 : data.firstBlock !== undefined) ||
     !Number.isSafeInteger(data.initialEra) || data.initialEra < 0 || data.initialEra === 1 || data.initialEra > (dijkstra ? 8 : 7) ||
     !Number.isSafeInteger(transition) || transition < 0 || transition > 10000 || (transition > 0) !== (data.initialEra === 0) ||
     Number(sizes.slotDuration) > 3600000 ||
@@ -81,6 +88,7 @@ export const testnetProfile   = (id: NetworkId, input: unknown): TestnetProfile 
     decoder:                  data.decoder,
     initialEra:               data.initialEra,
     shelleyTransitionEpoch:    transition,
+    ...(quantum ? { firstBlock: digest(data.firstBlock) } : {}),
     genesisHashes:            Object.freeze({
       byron:                  digest(hashes.byron),
       shelley:                digest(hashes.shelley),
@@ -142,3 +150,7 @@ export const configureTestnet = (network: NetworkId, input: unknown) => {
   registerTestnet(profile, testnetIdentity(profile))
   return profile
 }
+
+// Only the validated, immutable profile installed in this realm can override
+// a consumer's bundled launch parameters.
+export const getTestnetProfile = (network: NetworkId) => activeTestnet(network)?.profile
