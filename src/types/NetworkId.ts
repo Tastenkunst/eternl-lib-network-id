@@ -8,6 +8,7 @@ export const NETWORK_ID       = {
   PREPROD:                    'preprod',
   PREVIEW:                    'preview',
   MUSASHI:                    'musashi',
+  QUANTUM_DINGO:              'quantum-dingo',
   DIJKSTRA:                   'dijkstra',
   DEVNET:                     'devnet',
   AFVT:                       'afvt',
@@ -32,6 +33,18 @@ export const networkIdList    = <NetworkId[]>[
   NETWORK_ID.AFPM
 ]
 
+// The experimental payment scheme requires a dedicated client. Keep this
+// profile out of standard wallet selection even when the genesis is known.
+export const enableQuantumDingo = () => {
+
+  if (!networkIdList.includes(NETWORK_ID.QUANTUM_DINGO)) {
+
+    networkIdList.push(NETWORK_ID.QUANTUM_DINGO)
+  }
+
+  return NETWORK_ID.QUANTUM_DINGO
+}
+
 export const networkIdx: Record<NetworkId, number> = {
 
   [NETWORK_ID.MAINNET]:       0,
@@ -40,6 +53,7 @@ export const networkIdx: Record<NetworkId, number> = {
   [NETWORK_ID.PREPROD]:       4,
   [NETWORK_ID.PREVIEW]:       5,
   [NETWORK_ID.MUSASHI]:       10,
+  [NETWORK_ID.QUANTUM_DINGO]: 13,
   [NETWORK_ID.DIJKSTRA]:      11,
   [NETWORK_ID.DEVNET]:        12,
   [NETWORK_ID.AFVT]:          6,
@@ -62,6 +76,7 @@ export const networkShelleyTransitionEpoch: Record<NetworkId, number> = {
   [NETWORK_ID.PREPROD]:       4,
   [NETWORK_ID.PREVIEW]:       0,
   [NETWORK_ID.MUSASHI]:       0,
+  [NETWORK_ID.QUANTUM_DINGO]: 0,
   [NETWORK_ID.DIJKSTRA]:      0,
   [NETWORK_ID.DEVNET]:        0,
   [NETWORK_ID.AFVT]:          2,
@@ -88,6 +103,7 @@ export const networkAddressPrefix: Record<NetworkId, string> = {
   [NETWORK_ID.PREPROD]:       'addr_test',
   [NETWORK_ID.PREVIEW]:       'addr_test',
   [NETWORK_ID.MUSASHI]:       'addr_test',
+  [NETWORK_ID.QUANTUM_DINGO]: 'addr_test',
   [NETWORK_ID.DIJKSTRA]:      'addr_test',
   [NETWORK_ID.DEVNET]:        'addr_test',
   [NETWORK_ID.AFVT]:          'addr',
@@ -104,6 +120,7 @@ export const networkStakeAddressPrefix: Record<NetworkId, string> = {
   [NETWORK_ID.PREPROD]:       'stake_test',
   [NETWORK_ID.PREVIEW]:       'stake_test',
   [NETWORK_ID.MUSASHI]:       'stake_test',
+  [NETWORK_ID.QUANTUM_DINGO]: 'stake_test',
   [NETWORK_ID.DIJKSTRA]:      'stake_test',
   [NETWORK_ID.DEVNET]:        'stake_test',
   [NETWORK_ID.AFVT]:          'stake',
@@ -120,6 +137,7 @@ export const networkCurrencyCode: Record<NetworkId, string> = {
   [NETWORK_ID.PREPROD]:       'tADA',
   [NETWORK_ID.PREVIEW]:       'tADA',
   [NETWORK_ID.MUSASHI]:       'tADA',
+  [NETWORK_ID.QUANTUM_DINGO]: 'tADA',
   [NETWORK_ID.DIJKSTRA]:      'tADA',
   [NETWORK_ID.DEVNET]:        'tADA',
   [NETWORK_ID.AFVT]:          'tAP3X',
@@ -136,6 +154,7 @@ export const networkCurrencySymbol: Record<NetworkId, string> = {
   [NETWORK_ID.PREPROD]:       't₳',
   [NETWORK_ID.PREVIEW]:       't₳',
   [NETWORK_ID.MUSASHI]:       't₳',
+  [NETWORK_ID.QUANTUM_DINGO]: 't₳',
   [NETWORK_ID.DIJKSTRA]:      't₳',
   [NETWORK_ID.DEVNET]:        't₳',
   [NETWORK_ID.AFVT]:          'tÂ',
@@ -156,6 +175,7 @@ export const getNetworkId             = (id: string): number => {
     case NETWORK_ID.PREPROD:  return 0
     case NETWORK_ID.PREVIEW:  return 0
     case NETWORK_ID.MUSASHI:  return 0
+    case NETWORK_ID.QUANTUM_DINGO: return 0
     case NETWORK_ID.DIJKSTRA: return 0
     case NETWORK_ID.DEVNET:   return 0
     case NETWORK_ID.AFVT:     return 1
@@ -186,6 +206,7 @@ export const isTestnetNetwork         = (networkId: NetworkId): boolean => {
     case NETWORK_ID.PREPROD:  return true
     case NETWORK_ID.PREVIEW:  return true
     case NETWORK_ID.MUSASHI:  return true
+    case NETWORK_ID.QUANTUM_DINGO: return true
     case NETWORK_ID.DIJKSTRA: return true
     case NETWORK_ID.DEVNET:   return true
     case NETWORK_ID.AFVT:     return true
@@ -203,4 +224,4 @@ export const getNetworkCurrencyCode   = (id: NetworkId): string => networkCurren
 export const getNetworkCurrencySymbol = (id: NetworkId): string => networkCurrencySymbol[id] || '?'
 
 // Descriptive classification; availability follows the advertised network map.
-export const isDevelopmentNetwork = (id: string): boolean => id === NETWORK_ID.MUSASHI || id === NETWORK_ID.DIJKSTRA || id === NETWORK_ID.DEVNET
+export const isDevelopmentNetwork = (id: string): boolean => id === NETWORK_ID.QUANTUM_DINGO || id === NETWORK_ID.MUSASHI || id === NETWORK_ID.DIJKSTRA || id === NETWORK_ID.DEVNET

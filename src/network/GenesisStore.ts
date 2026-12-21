@@ -22,6 +22,8 @@ import preprodByron           from './preprod/byron.json'
 import preprodShelley         from './preprod/shelley.json'
 import previewByron           from './preview/byron.json'
 import previewShelley         from './preview/shelley.json'
+import quantumByron           from './quantum-dingo/byron.json'
+import quantumShelley         from './quantum-dingo/shelley.json'
 import sanchoByron            from './sancho/byron.json'
 import sanchoShelley          from './sancho/shelley.json'
 
@@ -56,6 +58,8 @@ const publicGenesis: Record<Exclude<NetworkId, 'devnet'>, IGenesisStore> = {
     shelley:                  previewShelley,
     byron:                    previewByron
   },
+
+  'quantum-dingo':            { byron: quantumByron, shelley: quantumShelley },
 
   dijkstra:                   {
 
