@@ -1,10 +1,16 @@
 # @eternl/network-id
 
-## Unreleased
+## 0.75.0
 
-- Validate QuantumDingo reset profiles, including the first block, and expose the installed testnet profile for transaction checks.
+### Minor Changes
 
+- Validate versioned QuantumDingo profiles with a pinned first block. Expose the installed profile for transaction checks.
 - List QuantumDingo alongside the Cardano testnets with its own genesis pins, clock and address metadata.
+
+### Patch Changes
+
+- Updated dependencies
+  - @eternl/tools@0.75.0
 
 ## 0.74.0
 
