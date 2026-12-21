@@ -25,6 +25,7 @@ export const networkIdList    = <NetworkId[]>[
   NETWORK_ID.PREVIEW,
   NETWORK_ID.MUSASHI,
   NETWORK_ID.DIJKSTRA,
+  NETWORK_ID.QUANTUM_DINGO,
   NETWORK_ID.GUILD,
   NETWORK_ID.SANCHO,
   NETWORK_ID.AFVT,
@@ -33,8 +34,7 @@ export const networkIdList    = <NetworkId[]>[
   NETWORK_ID.AFPM
 ]
 
-// The experimental payment scheme requires a dedicated client. Keep this
-// profile out of standard wallet selection even when the genesis is known.
+// Dedicated builds can still select this network after filtering the list.
 export const enableQuantumDingo = () => {
 
   if (!networkIdList.includes(NETWORK_ID.QUANTUM_DINGO)) {
@@ -64,7 +64,7 @@ export const networkIdx: Record<NetworkId, number> = {
 
 export const networkGroups: Record<string, NetworkId[]> = {
 
-  Cardano:                    [ NETWORK_ID.MAINNET, NETWORK_ID.PREPROD, NETWORK_ID.PREVIEW, NETWORK_ID.GUILD, NETWORK_ID.SANCHO, NETWORK_ID.MUSASHI, NETWORK_ID.DIJKSTRA ],
+  Cardano:                    [ NETWORK_ID.MAINNET, NETWORK_ID.PREPROD, NETWORK_ID.PREVIEW, NETWORK_ID.GUILD, NETWORK_ID.SANCHO, NETWORK_ID.MUSASHI, NETWORK_ID.DIJKSTRA, NETWORK_ID.QUANTUM_DINGO ],
   APEX:                       [ NETWORK_ID.AFVT, NETWORK_ID.AFVM, NETWORK_ID.AFPT, NETWORK_ID.AFPM ],
 }
 

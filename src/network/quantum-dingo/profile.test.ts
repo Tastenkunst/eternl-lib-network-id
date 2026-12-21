@@ -10,6 +10,8 @@ import {
   getTestnetProfile,
   getTimestampFromSlot,
   isSupportedNetworkId,
+  isTestnetNetwork,
+  networkGroups,
   networkIdentities,
   networkIdList,
   networkIdx,
@@ -18,14 +20,21 @@ import {
   testnetProfileHash,
 }                             from '../../index'
 
-it('requires explicit selection and keeps the magic-165 launch distinct from Musashi', () => {
+it('lists QuantumDingo alongside the Cardano testnets and keeps its magic distinct from Musashi', () => {
 
-  expect(isSupportedNetworkId('quantum-dingo')).toBe(false)
+  const cardano               = networkGroups.Cardano ?? []
+
+  expect(isSupportedNetworkId('quantum-dingo')).toBe(true)
+  expect(cardano.filter(isTestnetNetwork)).toEqual(expect.arrayContaining([
+    'preprod', 'preview', 'musashi', 'dijkstra', 'quantum-dingo',
+  ]))
+  expect(networkGroups.APEX).not.toContain('quantum-dingo')
 
   const id                    = enableQuantumDingo()
 
   enableQuantumDingo()
   expect(networkIdList.filter(value => value === id)).toHaveLength(1)
+  expect(cardano.filter(value => value === id)).toHaveLength(1)
   expect(networkIdx[id]).toBe(13)
   expect(getNetworkMagic(id)).toBe(165)
   expect(getNetworkId(id)).toBe(0)

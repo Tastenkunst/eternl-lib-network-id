@@ -4,7 +4,7 @@
 
 - Validate QuantumDingo reset profiles, including the first block, and expose the installed testnet profile for transaction checks.
 
-- Add the opt-in QuantumDingo test network with its own genesis pins, clock and address metadata.
+- List QuantumDingo alongside the Cardano testnets with its own genesis pins, clock and address metadata.
 
 ## 0.74.0
 
