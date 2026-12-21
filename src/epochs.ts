@@ -12,7 +12,10 @@ import {
 export const getGenesis       = (networkId: NetworkId): IGenesisStore => GenesisStore[networkId]
 export const getByron         = (networkId: NetworkId): IByron        => GenesisStore[networkId].byron
 export const getShelley       = (networkId: NetworkId): IShelley      => GenesisStore[networkId].shelley
-export const getEpochLength   = (networkId: NetworkId): number        => GenesisStore[networkId].shelley.epochLength
+export const getEpochLength   = (networkId: NetworkId, epochNo?: number): number =>
+  epochNo !== undefined && epochNo < networkShelleyTransitionEpoch[networkId]
+    ? GenesisStore[networkId].byron.protocolConsts.k * 10
+    : GenesisStore[networkId].shelley.epochLength
 export const getNumEpochBlocks= (networkId: NetworkId): number        => getEpochLength(networkId) * GenesisStore[networkId].shelley.activeSlotsCoeff
 
 // Calculate the transition in milliseconds. Both eras can have sub-second slots.
