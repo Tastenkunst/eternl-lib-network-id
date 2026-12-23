@@ -23,7 +23,7 @@ export type TestnetProfile = Readonly<{
 }>
 
 export const isPublicTestnet  = (id: NetworkId) =>
-  id !== 'devnet' && isTestnetNetwork(id)
+  id !== 'devnet' && id !== 'guild' && isTestnetNetwork(id)
 
 // SHA-256 of the canonical v1 profile shipped with each pinned public testnet.
 // Networks without a compiled identity always require discovery on first use.

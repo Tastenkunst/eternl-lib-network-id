@@ -92,13 +92,13 @@ it('uses the Byron epoch size until the configured Shelley transition', () => {
 
 it('limits configuration to known public testnets and supported protocols', () => {
 
-  for (const id of ['mainnet', 'afpm', 'afvm', 'devnet'] as const) {
+  for (const id of ['mainnet', 'afpm', 'afvm', 'devnet', 'guild'] as const) {
 
     expect(isPublicTestnet(id)).toBe(false)
     expect(() => configureTestnet(id, { ...profile, network: id })).toThrow()
   }
 
-  for (const id of ['preprod', 'preview', 'afpt', 'afvt', 'guild', 'sancho', 'musashi', 'dijkstra'] as const) {
+  for (const id of ['preprod', 'preview', 'afpt', 'afvt', 'sancho', 'musashi', 'dijkstra'] as const) {
 
     expect(isPublicTestnet(id)).toBe(true)
   }

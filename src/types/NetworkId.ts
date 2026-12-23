@@ -3,6 +3,7 @@ import { activeTestnet }      from '../network/testnet/registry'
 export const NETWORK_ID       = {
 
   MAINNET:                    'mainnet',
+  // Retired. Reserve the identifier and storage index for existing records.
   GUILD:                      'guild',
   SANCHO:                     'sancho',
   PREPROD:                    'preprod',
@@ -26,7 +27,6 @@ export const networkIdList    = <NetworkId[]>[
   NETWORK_ID.MUSASHI,
   NETWORK_ID.DIJKSTRA,
   NETWORK_ID.QUANTUM_DINGO,
-  NETWORK_ID.GUILD,
   NETWORK_ID.SANCHO,
   NETWORK_ID.AFVT,
   NETWORK_ID.AFVM,
@@ -64,7 +64,7 @@ export const networkIdx: Record<NetworkId, number> = {
 
 export const networkGroups: Record<string, NetworkId[]> = {
 
-  Cardano:                    [ NETWORK_ID.MAINNET, NETWORK_ID.PREPROD, NETWORK_ID.PREVIEW, NETWORK_ID.GUILD, NETWORK_ID.SANCHO, NETWORK_ID.MUSASHI, NETWORK_ID.DIJKSTRA, NETWORK_ID.QUANTUM_DINGO ],
+  Cardano:                    [ NETWORK_ID.MAINNET, NETWORK_ID.PREPROD, NETWORK_ID.PREVIEW, NETWORK_ID.SANCHO, NETWORK_ID.MUSASHI, NETWORK_ID.DIJKSTRA, NETWORK_ID.QUANTUM_DINGO ],
   APEX:                       [ NETWORK_ID.AFVT, NETWORK_ID.AFVM, NETWORK_ID.AFPT, NETWORK_ID.AFPM ],
 }
 

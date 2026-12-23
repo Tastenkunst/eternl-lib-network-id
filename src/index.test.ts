@@ -24,6 +24,7 @@ import {
   networkAddressPrefix,
   networkCurrencyCode,
   networkCurrencySymbol,
+  networkGroups,
   networkIdList,
   networkIdx,
   networkStakeAddressPrefix,
@@ -38,7 +39,10 @@ describe('network-id', () => {
     const allNetworkIds      = Object.values(NETWORK_ID)
 
     expect(allNetworkIds).toHaveLength(13)
-    expect(new Set(allNetworkIds.filter(id => id !== 'devnet'))).toEqual(new Set(networkIdList))
+    expect(networkIdx.guild).toBe(2)
+    expect(networkGroups.Cardano).not.toContain('guild')
+    expect(isSupportedNetworkId('guild')).toBe(false)
+    expect(new Set(allNetworkIds.filter(id => id !== 'devnet' && id !== 'guild'))).toEqual(new Set(networkIdList))
   })
 
   it('has metadata maps for every supported network', () => {

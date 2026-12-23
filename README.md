@@ -2,6 +2,8 @@
 
 Cardano network identities, address metadata, genesis parameters and slot timelines.
 
+Guild is retired. Its ID and storage index 2 remain reserved for historical records. It is absent from the supported network list and cannot install a public testnet profile.
+
 ## Install
 
 ```sh
