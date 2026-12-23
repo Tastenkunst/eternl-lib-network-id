@@ -1,8 +1,16 @@
 # @eternl/network-id
 
-## Unreleased
+## 0.78.0
+
+### Minor Changes
+
+- Align this package with the 0.78.0 release of the Eternl libraries.
+
+### Patch Changes
 
 - Retire Guild from network selection and public testnet discovery. Keep its identifier and storage index reserved for historical records.
+- Updated dependencies
+  - @eternl/tools@0.78.0
 
 ## 0.77.0
 
