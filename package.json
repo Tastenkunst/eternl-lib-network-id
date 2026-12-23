@@ -1,6 +1,6 @@
 {
   "name": "@eternl/network-id",
-  "version": "0.76.0",
+  "version": "0.77.0",
   "description": "Cardano network identities, address metadata, genesis parameters and slot timelines.",
   "license": "Apache-2.0",
   "repository": {
@@ -134,7 +134,7 @@
     "version-packages": "changeset version"
   },
   "dependencies": {
-    "@eternl/tools": "0.76.0"
+    "@eternl/tools": "0.77.0"
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",
